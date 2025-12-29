@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Guide: AI in Enterprise and Creative Workflows</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --background-light: #f4f6f7;
+            --text-dark: #333;
+            --text-light: #fff;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--background-light);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header & Nav */
+        header {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 1rem 2rem;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Breadcrumb Navigation */
+        .breadcrumb-nav {
+            background-color: #fff;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid #ddd;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb-nav a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 600;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .breadcrumb-nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .breadcrumb-separator {
+            color: #999;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            flex: 1;
+        }
+
+        /* Introduction Section */
+        .intro-section {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .intro-section h2 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        /* Section Titles */
+        .section-title {
+            margin: 2rem 0 1rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+        }
+
+        /* Accordion Styles (Quiz) */
+        .accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .accordion-item {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .accordion-item:hover {
+            border-color: var(--secondary-color);
+        }
+
+        .accordion-header {
+            padding: 1.2rem;
+            background: #fff;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--primary-color);
+            transition: background 0.2s;
+        }
+
+        .accordion-header:hover {
+            background: #f8f9fa;
+        }
+
+        .accordion-header i {
+            transition: transform var(--transition-speed);
+            color: var(--secondary-color);
+        }
+
+        .accordion-header.active i {
+            transform: rotate(180deg);
+        }
+
+        .accordion-header.active {
+            background: #eef7fc;
+            color: var(--secondary-color);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height var(--transition-speed) ease-out, padding 0.3s;
+            background: #fff;
+            padding: 0 1.2rem;
+            color: #555;
+            border-top: 1px solid #eee;
+        }
+
+        .accordion-content p {
+            padding: 1rem 0;
+        }
+
+        /* Flashcard Carousel Styles */
+        .carousel-container {
+            perspective: 1000px;
+            margin: 2rem auto;
+            max-width: 600px;
+            height: 400px; /* Fixed height for consistency */
+            position: relative;
+        }
+
+        .flashcard {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            border-radius: 12px;
+        }
+
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 12px;
+            background: #fff;
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #ffffff 0%, #f3f4f6 100%);
+            color: var(--primary-color);
+            border: 2px solid #e0e0e0;
+        }
+
+        .card-front h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-front .hint {
+            font-size: 0.9rem;
+            color: #888;
+            margin-top: 1rem;
+        }
+
+        .card-back {
+            background: var(--primary-color);
+            color: #fff;
+            transform: rotateY(180deg);
+            border: 2px solid var(--primary-color);
+        }
+
+        .card-back h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-back p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Carousel Controls */
+        .carousel-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .control-btn {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: transform 0.2s, background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .control-btn:hover {
+            background: #2980b9;
+            transform: scale(1.1);
+        }
+
+        .control-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Carousel Indicators / Breadcrumbs */
+        .carousel-indicators {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 1rem;
+            padding: 0 1rem;
+        }
+
+        .indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .indicator.active {
+            background: var(--secondary-color);
+            transform: scale(1.2);
+        }
+
+        .indicator-tooltip {
+            position: relative;
+        }
+        
+        .indicator-tooltip:hover::after {
+            content: attr(data-title);
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #eee;
+            color: #666;
+            text-align: center;
+            padding: 2rem;
+            margin-top: auto;
+            border-top: 1px solid #ddd;
+        }
+
+        footer a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        /* Utility for animation reveals */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .carousel-container {
+                height: 450px;
+            }
+            header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>AI in Enterprise and Creative Workflows</h1>
+        <p>Interactive Study Companion</p>
+    </header>
+
+    <div class="breadcrumb-nav">
+        <a href="#intro"><i class="fas fa-home"></i> Home</a>
+        <span class="breadcrumb-separator">/</span>
+        <a href="#quiz"><i class="fas fa-question-circle"></i> Knowledge Check</a>
+        <span class="breadcrumb-separator">/</span>
+        <a href="#glossary"><i class="fas fa-book"></i> Glossary</a>
+    </div>
+
+    <div class="container fade-in" id="intro">
+        <section class="intro-section">
+            <h2><i class="fas fa-bullseye"></i> Aims and Objectives</h2>
+            <p>
+                Welcome to this interactive study guide. This resource is designed to review and deepen your understanding of the provided research on 
+                <strong>Generative AI adoption in business</strong>, its role in <strong>creative idea generation</strong>, and its impact on <strong>artistic workflows</strong>.
+            </p>
+            <br>
+            <p>
+                By engaging with this guide, you will:
+            </p>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li>Test your knowledge of key findings regarding AI adoption waves and ROI.</li>
+                <li>Explore the nuances of "Content Novelty" versus "Visual Novelty" in AI art.</li>
+                <li>Master key terminology essential for discussing AI in enterprise contexts.</li>
+            </ul>
+        </section>
+
+        <section id="quiz">
+            <h2 class="section-title"><i class="fas fa-tasks"></i> Short-Answer Quiz</h2>
+            <p style="margin-bottom: 1rem; color: #666;">Click on a question to reveal the answer based on the source documents.</p>
+            
+            <div class="accordion" id="quizAccordion">
+                <!-- Quiz items generated by JS -->
+            </div>
+        </section>
+
+        <section id="glossary">
+            <h2 class="section-title"><i class="fas fa-layer-group"></i> Key Terms Glossary</h2>
+            <p style="margin-bottom: 1rem; color: #666; text-align: center;">Click the card to flip between the term and its definition.</p>
+            
+            <div class="carousel-container">
+                <div class="flashcard" id="flashcard" onclick="flipCard()">
+                    <div class="card-face card-front">
+                        <i class="fas fa-lightbulb fa-3x" style="color: var(--secondary-color); margin-bottom: 1rem;"></i>
+                        <h3 id="termText">Term Loading...</h3>
+                        <p class="hint"><i class="fas fa-hand-pointer"></i> Tap to reveal definition</p>
+                    </div>
+                    <div class="card-face card-back">
+                        <h4 id="termLabel">Definition</h4>
+                        <p id="defText">Definition loading...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-controls">
+                <button class="control-btn" id="prevBtn" onclick="prevSlide()" aria-label="Previous Term"><i class="fas fa-chevron-left"></i></button>
+                <button class="control-btn" id="nextBtn" onclick="nextSlide()" aria-label="Next Term"><i class="fas fa-chevron-right"></i></button>
+            </div>
+
+            <div class="carousel-indicators" id="indicators">
+                <!-- Indicators generated by JS -->
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Designed by Anmoal Thethi (<a href="https://www.linkedin.com/notifications/?filter=all" target="_blank">LinkedIn</a>)</p>
+    </footer>
+
+    <script>
+        // --- DATA ---
+        
+        const quizData = [
+            {
+                q: "1. According to the Wharton-GBK report, what were the three distinct 'waves' of enterprise Gen AI adoption from 2023 to 2025?",
+                a: "The three waves were <strong>Exploration (2023)</strong>, characterized by early adopter testing; <strong>Experimentation (2024)</strong>, involving formal pilots and increased spending; and <strong>Accountable Acceleration (2025)</strong>, where usage is integrated into core operations and ROI measurement becomes standard."
+            },
+            {
+                q: "2. What is the 'Human Capital Lever,' and why is it described as the new constraint on Gen AI adoption in the enterprise?",
+                a: "The 'Human Capital Lever' refers to organizational factors like <strong>leadership alignment, workforce skills, governance, and change management</strong>. It is the new constraint because technology is no longer the bottleneck; progress is now hindered by skill gaps and cultural resistance."
+            },
+            {
+                q: "3. How has the measurement of Return on Investment (ROI) for Gen AI changed, and which company tiers report the quickest ROI realization?",
+                a: "Measuring ROI has become standard practice (72% of firms). <strong>Mid-sized Tier 2 and smaller Tier 3 firms</strong> report quicker ROI realization, while large Tier 1 enterprises often report outcomes as 'too early' due to integration complexity."
+            },
+            {
+                q: "4. What is the primary limitation of using AI for brainstorming, as identified in the paper by Meincke, Mollick, and Terwiesch?",
+                a: "The primary limitation is the <strong>'diversity Achilles' heel.'</strong> AI-generated ideas tend to be too similar (low variance), which limits novelty and the quality of the overall best idea compared to human brainstorming."
+            },
+            {
+                q: "5. Explain the concept of Chain-of-Thought (CoT) prompting and describe its effect on AI-generated idea diversity.",
+                a: "<strong>Chain-of-Thought (CoT)</strong> prompting breaks a task into distinct micro-tasks (e.g., list ideas -> make them bolder -> write descriptions). This was the most effective strategy, leading to the highest diversity of ideas, rivaling human groups."
+            },
+            {
+                q: "6. Besides Cosine Similarity, what were the other two outcome metrics used to evaluate the effectiveness of different prompting strategies?",
+                a: "The other metrics were <strong>Number of Unique Ideas</strong> (estimating the total size of the idea space) and <strong>Speed of Exhaustion</strong> (the rate at which a strategy depletes unique ideas and begins repeating)."
+            },
+            {
+                q: "7. What impact did the adoption of text-to-image generative AI have on artists' productivity and peer evaluation?",
+                a: "Artists experienced a <strong>50% boost in productivity</strong> (doubling the next month) and received more favorable evaluations (<strong>Creative Value</strong>) from peers, measured by 'favorites' per view."
+            },
+            {
+                q: "8. How did Gen AI adoption affect 'Content Novelty' and 'Visual Novelty'?",
+                a: "Average Content and Visual Novelty <strong>declined</strong> (more homogeneity). However, <strong>peak Content Novelty increased</strong>, indicating a greater propensity for exploring new ideas among some artists."
+            },
+            {
+                q: "9. What is 'generative synesthesia' and what skills does it emphasize?",
+                a: "<strong>Generative synesthesia</strong> describes the harmonization of human exploration and AI exploitation. It posits that <strong>ideation proficiency and a refined artistic filter</strong> are now the focal skills, replacing mechanical execution."
+            },
+            {
+                q: "10. How do leaders and artists perceive Gen AI's role in relation to human skills?",
+                a: "Leaders (89%) and artists overwhelmingly view Gen AI as a tool that <strong>augments/enhances</strong> skills rather than replacing them, shifting focus from execution to ideation and strategy."
+            }
+        ];
+
+        const glossaryData = [
+            { t: "Accountable Acceleration", d: "The third wave (2025) of enterprise AI adoption, characterized by regular usage integrated into core operations, formal ROI measurement, and significant investment." },
+            { t: "BVSR", d: "Blind Variation and Selective Retention. A theory positing creativity is a two-step process: generating ideas without a specific goal (blind variation) and selecting the promising ones (retention)." },
+            { t: "CAIO", d: "Chief AI Officer. An executive role responsible for an organization's AI strategy and accountability. Present in 60% of enterprises studied by 2025." },
+            { t: "Chain-of-Thought (CoT)", d: "An AI prompting technique that breaks a complex task into a series of distinct, sequential steps for the model to follow. Highly effective for idea diversity." },
+            { t: "Content Novelty", d: "A measure of creativity in artwork related to its meaning or subject matter (focal objects and relations). Measured via cosine distance of text descriptions." },
+            { t: "Cosine Similarity", d: "A mathematical measure of similarity between two pieces of text/vectors. A score of 1 implies high similarity; 0 implies orthogonality." },
+            { t: "Creative Productivity", d: "Defined in the study as the logarithm of the number of artifacts an artist posts in a month. AI adoption increased this by 50% initially." },
+            { t: "Creative Value", d: "A measure of an artifact's utility or attractiveness, measured as the number of 'favorites' an artwork receives per view." },
+            { t: "Generative Synesthesia", d: "The harmonization of human exploration and AI exploitation to discover new workflows, emphasizing ideation and filtering as key human skills." },
+            { t: "Human Capital Lever", d: "Organizational factors—leadership, workforce skills, governance, change management—that are paramount to the speed and efficacy of Gen AI adoption." },
+            { t: "Idea Diversity", d: "The degree to which ideas in a pool are different from one another. High diversity is crucial for exploring a solution landscape to find the best idea." },
+            { t: "Laggards", d: "A cohort of decision-makers (roughly 16%) who use Gen AI weekly or less, often in slower-adopting industries like Retail/Manufacturing." },
+            { t: "Prompt Engineering", d: "The practice of carefully crafting inputs (prompts) for Large Language Models to increase the quality and diversity of their outputs." },
+            { t: "Repeated Cross-Sectional Study", d: "Research methodology involving surveying a new sample of the same target population at different points in time (e.g., annually)." },
+            { t: "Rugged Solution Landscape", d: "A model where idea value is altitude on a map with many peaks. 'Ruggedness' implies local searching fails to find the global optimum, requiring diverse exploration." },
+            { t: "Speed of Exhaustion", d: "A metric describing the rate at which an idea generation strategy depletes its reservoir of unique ideas and begins to produce repetitive ones." },
+            { t: "Tier 1, 2, & 3 Enterprises", d: "Company size by revenue: Tier 1 ($2B+), Tier 2 ($250M-$2B), and Tier 3 ($50M-$250M)." },
+            { t: "Visual Novelty", d: "A measure of creativity related to pixel-level stylistic elements. Measured as the cosine distance between vector representations of images." }
+        ];
+
+        // --- INIT ---
+        window.onload = function() {
+            initQuiz();
+            initCarousel();
+        };
+
+        // --- QUIZ LOGIC ---
+        function initQuiz() {
+            const container = document.getElementById('quizAccordion');
+            quizData.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'accordion-item';
+                div.innerHTML = `
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>${item.q}</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p><i class="fas fa-check-circle" style="color:var(--secondary-color)"></i> ${item.a}</p>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function toggleAccordion(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('i');
+            const isActive = header.classList.contains('active');
+
+            // Close all others (Active Learning: Focus on one thing)
+            document.querySelectorAll('.accordion-header').forEach(h => {
+                h.classList.remove('active');
+                h.nextElementSibling.style.maxHeight = null;
+                h.nextElementSibling.style.padding = "0 1.2rem"; // Reset padding
+            });
+
+            if (!isActive) {
+                header.classList.add('active');
+                content.style.maxHeight = content.scrollHeight + "px";
+                content.style.padding = "1rem 1.2rem"; // Add padding for open state
+            }
+        }
+
+        // --- CAROUSEL LOGIC ---
+        let currentIndex = 0;
+        const card = document.getElementById('flashcard');
+        const termText = document.getElementById('termText');
+        const termLabel = document.getElementById('termLabel');
+        const defText = document.getElementById('defText');
+        const indicatorsContainer = document.getElementById('indicators');
+
+        function initCarousel() {
+            updateCard();
+            generateIndicators();
+        }
+
+        function generateIndicators() {
+            indicatorsContainer.innerHTML = '';
+            glossaryData.forEach((item, index) => {
+                const dot = document.createElement('div');
+                dot.className = `indicator indicator-tooltip ${index === 0 ? 'active' : ''}`;
+                dot.setAttribute('data-title', item.t);
+                dot.onclick = () => jumpToSlide(index);
+                indicatorsContainer.appendChild(dot);
+            });
+        }
+
+        function updateCard() {
+            // Reset flip
+            card.classList.remove('flipped');
+            
+            // Wait slight delay for flip to reset before changing content if needed, 
+            // but for instant nav we change immediately.
+            termText.textContent = glossaryData[currentIndex].t;
+            termLabel.textContent = glossaryData[currentIndex].t;
+            defText.textContent = glossaryData[currentIndex].d;
+
+            // Update buttons
+            document.getElementById('prevBtn').disabled = currentIndex === 0;
+            document.getElementById('nextBtn').disabled = currentIndex === glossaryData.length - 1;
+
+            // Update indicators
+            document.querySelectorAll('.indicator').forEach((dot, idx) => {
+                if (idx === currentIndex) dot.classList.add('active');
+                else dot.classList.remove('active');
+            });
+        }
+
+        function flipCard() {
+            card.classList.toggle('flipped');
+        }
+
+        function nextSlide() {
+            if (currentIndex < glossaryData.length - 1) {
+                currentIndex++;
+                updateCard();
+            }
+        }
+
+        function prevSlide() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateCard();
+            }
+        }
+
+        function jumpToSlide(index) {
+            currentIndex = index;
+            updateCard();
+        }
+    </script>
+</body>
+</html>
